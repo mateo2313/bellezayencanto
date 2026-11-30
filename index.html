@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080608">
+<title>Belleza y Encanto | Reservas</title>
+<link rel="icon" href="logo_belleza.png">
+
+<style>
+:root {
+    --negro: #080608;
+    --tarjeta: #1B151A;
+    --rosa: #C72C68;
+    --dorado: #D8B451;
+    --blanco: #F8EAF0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: Arial, sans-serif;
+    padding-bottom: 160px;
+}
+
+header {
+    text-align: center;
+    padding: 32px 18px;
+    background: linear-gradient(145deg, #24151e, #080608);
+    border-bottom: 1px solid var(--dorado);
+    border-radius: 0 0 30px 30px;
+}
+
+.logo {
+    width: 165px;
+    height: 165px;
+    object-fit: contain;
+    border: 3px solid var(--dorado);
+    border-radius: 50%;
+    background: #080608;
+    box-shadow: 0 0 25px #d8b45125;
+}
+
+h1 {
+    color: var(--rosa);
+    font-size: clamp(25px, 5vw, 36px);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.eslogan {
+    color: var(--dorado);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+}
+
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px 15px;
+}
+
+h2 {
+    color: var(--dorado);
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.rosa {
+    background: var(--rosa);
+    color: white;
+    border: none;
+    width: 100%;
+}
+
+.dorado {
+    background: transparent;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.filtros button {
+    flex: 1;
+    background: var(--tarjeta);
+    border: 1px solid var(--dorado);
+    color: var(--blanco);
+}
+
+.filtros .activo {
+    background: var(--rosa);
+}
+
+#catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 14px;
+}
+
+.servicio {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--tarjeta);
+    border: 1px solid #d8b45165;
+    border-radius: 18px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.servicio.elegido {
+    background: #3A1B2A;
+    border-color: var(--dorado);
+}
+
+.servicio img {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 13px;
+    border: 1px solid var(--dorado);
+}
+
+.informacion {
+    flex: 1;
+}
+
+.categoria {
+    color: #ef75a4;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.nombre {
+    font-size: 15px;
+    margin: 7px 0;
+}
+
+.precio {
+    color: var(--dorado);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.duracion {
+    color: #ccc;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--rosa);
+    width: 22px;
+    height: 22px;
+}
+
+.resumen {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--tarjeta);
+    border-top: 1px solid var(--dorado);
+    border-radius: 22px 22px 0 0;
+    padding: 15px;
+    box-shadow: 0 -5px 25px #0008;
+}
+
+.resumen-interior {
+    max-width: 920px;
+    margin: auto;
+}
+
+.total-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+#total {
+    color: var(--dorado);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+dialog {
+    background: var(--negro);
+    color: var(--blanco);
+    border: 1px solid var(--dorado);
+    border-radius: 22px;
+    width: min(94%, 480px);
+    max-height: 90vh;
+    padding: 22px;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+label.campo {
+    display: block;
+    margin: 14px 0;
+    color: var(--dorado);
+}
+
+.campo input,
+.campo select {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    background: var(--tarjeta);
+    color: var(--blanco);
+    border: 1px solid #795365;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 16px;
+    color-scheme: dark;
+}
+
+.cancelar {
+    background: transparent;
+    color: #ccc;
+    border: none;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.aviso {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: var(--dorado);
+    font-size: 12px;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img class="logo" src="logo_belleza.png"
+         alt="Logo Belleza y Encanto">
+
+    <h1>BELLEZA Y ENCANTO</h1>
+
+    <p class="eslogan">Tu belleza, nuestro encanto</p>
+
+    <p>Reserva tu momento especial de belleza</p>
+
+    <button class="dorado" onclick="abrirMisCitas()">
+        CONSULTAR MIS CITAS
+    </button>
+</header>
+
+<main>
+    <h2>Nuestros servicios</h2>
+    <p class="aviso">
+        Selecciona los tratamientos que deseas disfrutar.
+    </p>
+
+    <div class="filtros">
+        <button class="activo" onclick="filtrar('Todos', this)">Todos</button>
+        <button onclick="filtrar('Uñas', this)">Uñas</button>
+        <button onclick="filtrar('Peluquería', this)">Peluquería</button>
+    </div>
+
+    <div id="catalogo"></div>
+</main>
+
+<footer>
+    Belleza y Encanto · Reservas en línea
+</footer>
+
+<div class="resumen">
+    <div class="resumen-interior">
+        <div class="total-fila">
+            <div>
+                <small style="color:#D8B451">TU SELECCIÓN</small>
+                <div id="cantidad">0 servicios seleccionados</div>
+                <small id="tiempo">0 minutos</small>
+            </div>
+            <span id="total">$0</span>
+        </div>
+
+        <button class="rosa" onclick="abrirReserva()">
+            CONTINUAR CON MI CITA ✨
+        </button>
+    </div>
+</div>
+
+<dialog id="reserva">
+    <h2 style="text-align:center;color:#C72C68">
+        ✦ AGENDA TU CITA ✦
+    </h2>
+
+    <p class="aviso">
+        Completa tus datos para solicitar tu cita.
+    </p>
+
+    <form id="formulario">
+
+        <label class="campo">
+            Nombre completo
+            <input id="nombre" autocomplete="name" required>
+        </label>
+
+        <label class="campo">
+            Número de teléfono
+            <input id="telefono" type="tel"
+                   autocomplete="tel" required>
+        </label>
+
+        <label class="campo">
+            Fecha de la cita
+            <input id="fecha" type="date" required>
+        </label>
+
+        <label class="campo">
+            Horario de la cita
+            <select id="hora" required disabled>
+                <option value="">Pendiente de conexión</option>
+            </select>
+        </label>
+
+        <p class="aviso">
+            Atendemos de lunes a sábado.
+            Los domingos y festivos no están disponibles.
+        </p>
+
+        <h3 style="color:#D8B451">
+            Servicios solicitados
+        </h3>
+
+        <div id="detalle"></div>
+
+        <label class="campo">
+            ¿Cómo deseas pagar tu cita?
+            <select id="pago" required>
+                <option value="">Selecciona</option>
+                <option>Efectivo</option>
+                <option>Nequi</option>
+                <option>Transferencia bancaria</option>
+            </select>
+        </label>
+
+        <button class="rosa" type="submit" disabled>
+            CONFIRMAR CITA WHATSAPP
+        </button>
+
+        <p class="aviso">
+            Las reservas se habilitarán cuando conectemos
+            el sistema de disponibilidad.
+        </p>
+
+        <button class="cancelar" type="button"
+                onclick="document.getElementById('reserva').close()">
+            Cancelar
+        </button>
+    </form>
+</dialog>
+
+<dialog id="misCitas">
+    <h2>MIS CITAS</h2>
+    <p class="aviso">
+        La consulta y cancelación de citas estará
+        disponible al completar la conexión segura
+        con Firebase.
+    </p>
+    <button class="cancelar"
+            onclick="document.getElementById('misCitas').close()">
+        Volver
+    </button>
+</dialog>
+
+<script>
+const servicios = [
+    [1,"Manicura semipermanente",35000,90,"Uñas","manicura_semipermanente.jpg"],
+    [2,"Pedicura semipermanente",25000,75,"Uñas","pedicura_semipermanente.jpg"],
+    [3,"Baño acrílico en tu uña",50000,120,"Uñas","bano_acrilico.jpg"],
+    [4,"Tips + baño + semipermanente",70000,150,"Uñas","tips_bano_semipermanente.jpg"],
+    [5,"Base Rubber",40000,90,"Uñas","base_rubber.jpg"],
+    [6,"Con dipping",45000,90,"Uñas","dipping.jpg"],
+    [7,"Diseño de cejas en gena",10000,30,"Peluquería","diseno_cejas.jpg"],
+    [8,"Pestañas",25000,60,"Peluquería","pestanas.jpg"],
+    [9,"Corte de cabello",15000,30,"Peluquería","corte_cabello.jpg"],
+    [10,"Aplicación de tinte",15000,90,"Peluquería","aplicación_tinte.jpg"],
+    [11,"Hidratación de cabello",50000,60,"Peluquería","hidratación_cabello.jpg"],
+    [12,"Planchado",25000,45,"Peluquería","planchado.jpg"],
+    [13,"Peinados",25000,60,"Peluquería","peinados.jpg"],
+    [14,"Maquillaje",25000,60,"Peluquería","maquillaje.jpg"],
+    [15,"Keratina",50000,180,"Peluquería","queratina.jpg"]
+];
+
+const seleccionados = new Set();
+let categoria = "Todos";
+
+const moneda = valor =>
+    "$" + valor.toLocaleString("es-CO");
+
+function mostrarServicios() {
+    const catalogo = document.getElementById("catalogo");
+
+    catalogo.innerHTML = servicios
+        .filter(s => categoria === "Todos" || s[4] === categoria)
+        .map(s => `
+            <label class="servicio ${seleccionados.has(s[0]) ? "elegido" : ""}">
+                <img src="${s[5]}" alt="${s[1]}" loading="lazy">
+
+                <div class="informacion">
+                    <div class="categoria">${s[4].toUpperCase()}</div>
+                    <div class="nombre">${s[1]}</div>
+                    <div class="precio">${moneda(s[2])}</div>
+                    <div class="duracion">${s[3]} minutos</div>
+                </div>
+
+                <input type="checkbox"
+                    aria-label="Seleccionar ${s[1]}"
+                    ${seleccionados.has(s[0]) ? "checked" : ""}
+                    onchange="seleccionar(${s[0]})">
+            </label>
+        `).join("");
+}
+
+function seleccionar(id) {
+    if (seleccionados.has(id)) {
+        seleccionados.delete(id);
+    } else {
+        seleccionados.add(id);
+    }
+
+    mostrarServicios();
+    actualizarTotal();
+}
+
+function filtrar(valor, boton) {
+    categoria = valor;
+
+    document.querySelectorAll(".filtros button")
+        .forEach(b => b.classList.remove("activo"));
+
+    boton.classList.add("activo");
+
+    mostrarServicios();
+}
+
+function obtenerSeleccion() {
+    return servicios.filter(s => seleccionados.has(s[0]));
+}
+
+function actualizarTotal() {
+    const lista = obtenerSeleccion();
+
+    document.getElementById("cantidad").textContent =
+        lista.length + " servicios seleccionados";
+
+    document.getElementById("total").textContent =
+        moneda(lista.reduce((total, s) => total + s[2], 0));
+
+    document.getElementById("tiempo").textContent =
+        lista.reduce((total, s) => total + s[3], 0) + " minutos";
+}
+
+function abrirReserva() {
+    const lista = obtenerSeleccion();
+
+    if (!lista.length) {
+        alert("Selecciona al menos un servicio.");
+        return;
+    }
+
+    const hoy = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Bogota",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date());
+
+    const partes = Object.fromEntries(
+        hoy.map(p => [p.type, p.value])
+    );
+
+    document.getElementById("fecha").min =
+        `${partes.year}-${partes.month}-${partes.day}`;
+
+    document.getElementById("detalle").innerHTML =
+        lista.map(s => `
+            <p>${s[1]} — ${moneda(s[2])}</p>
+        `).join("") +
+        `<p>Duración: ${lista.reduce((t,s) => t+s[3],0)} minutos</p>
+         <h2>Total: ${moneda(lista.reduce((t,s) => t+s[2],0))}</h2>`;
+
+    document.getElementById("reserva").showModal();
+}
+
+function abrirMisCitas() {
+    document.getElementById("misCitas").showModal();
+}
+
+document.getElementById("formulario")
+    .addEventListener("submit", e => e.preventDefault());
+
+mostrarServicios();
+actualizarTotal();
+</script>
+
+</body>
+</html>
