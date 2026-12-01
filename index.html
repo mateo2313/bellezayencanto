@@ -140,6 +140,7 @@ button:disabled {
     width: 105px;
     height: 105px;
     object-fit: cover;
+    flex-shrink: 0;
     border-radius: 13px;
     border: 1px solid var(--dorado);
 }
@@ -285,14 +286,23 @@ footer {
 
 <main>
     <h2>Nuestros servicios</h2>
+
     <p class="aviso">
         Selecciona los tratamientos que deseas disfrutar.
     </p>
 
     <div class="filtros">
-        <button class="activo" onclick="filtrar('Todos', this)">Todos</button>
-        <button onclick="filtrar('Uñas', this)">Uñas</button>
-        <button onclick="filtrar('Peluquería', this)">Peluquería</button>
+        <button class="activo" onclick="filtrar('Todos', this)">
+            Todos
+        </button>
+
+        <button onclick="filtrar('Uñas', this)">
+            Uñas
+        </button>
+
+        <button onclick="filtrar('Peluquería', this)">
+            Peluquería
+        </button>
     </div>
 
     <div id="catalogo"></div>
@@ -306,10 +316,17 @@ footer {
     <div class="resumen-interior">
         <div class="total-fila">
             <div>
-                <small style="color:#D8B451">TU SELECCIÓN</small>
-                <div id="cantidad">0 servicios seleccionados</div>
+                <small style="color:#D8B451">
+                    TU SELECCIÓN
+                </small>
+
+                <div id="cantidad">
+                    0 servicios seleccionados
+                </div>
+
                 <small id="tiempo">0 minutos</small>
             </div>
+
             <span id="total">$0</span>
         </div>
 
@@ -320,6 +337,7 @@ footer {
 </div>
 
 <dialog id="reserva">
+
     <h2 style="text-align:center;color:#C72C68">
         ✦ AGENDA TU CITA ✦
     </h2>
@@ -349,7 +367,9 @@ footer {
         <label class="campo">
             Horario de la cita
             <select id="hora" required disabled>
-                <option value="">Pendiente de conexión</option>
+                <option value="">
+                    Pendiente de conexión
+                </option>
             </select>
         </label>
 
@@ -366,6 +386,7 @@ footer {
 
         <label class="campo">
             ¿Cómo deseas pagar tu cita?
+
             <select id="pago" required>
                 <option value="">Selecciona</option>
                 <option>Efectivo</option>
@@ -387,23 +408,31 @@ footer {
                 onclick="document.getElementById('reserva').close()">
             Cancelar
         </button>
+
     </form>
 </dialog>
 
 <dialog id="misCitas">
+
     <h2>MIS CITAS</h2>
+
     <p class="aviso">
         La consulta y cancelación de citas estará
         disponible al completar la conexión segura
         con Firebase.
     </p>
+
     <button class="cancelar"
             onclick="document.getElementById('misCitas').close()">
         Volver
     </button>
+
 </dialog>
 
 <script>
+
+// LISTA COMPLETA DE SERVICIOS
+
 const servicios = [
     [1,"Manicura semipermanente",35000,90,"Uñas","manicura_semipermanente.jpg"],
     [2,"Pedicura semipermanente",25000,75,"Uñas","pedicura_semipermanente.jpg"],
@@ -414,7 +443,7 @@ const servicios = [
     [7,"Diseño de cejas en gena",10000,30,"Peluquería","diseno_cejas.jpg"],
     [8,"Pestañas",25000,60,"Peluquería","pestanas.jpg"],
     [9,"Corte de cabello",15000,30,"Peluquería","corte_cabello.jpg"],
-    [10,"Aplicación de tinte",15000,90,"Peluquería","aplicación_tinte.jpg"],
+    [10,"Aplicación de tinte",15000,90,"Peluquería","aplicacion_tinte.jpg"],
     [11,"Hidratación de cabello",50000,60,"Peluquería","hidratacion_cabello.jpg"],
     [12,"Planchado",25000,45,"Peluquería","planchado.jpg"],
     [13,"Peinados",25000,60,"Peluquería","peinados.jpg"],
@@ -423,115 +452,270 @@ const servicios = [
 ];
 
 const seleccionados = new Set();
+
 let categoria = "Todos";
 
 const moneda = valor =>
     "$" + valor.toLocaleString("es-CO");
 
+
+// CORRECCIÓN DE FOTOGRAFÍAS
+// Busca nombres alternativos con tilde y sin tilde.
+
+const fotosAlternativas = {
+
+    10: [
+        "aplicacion_tinte.jpg",
+        "aplicación_tinte.jpg",
+        "aplicacio\u0301n_tinte.jpg"
+    ],
+
+    11: [
+        "hidratacion_cabello.jpg",
+        "hidratación_cabello.jpg",
+        "hidratacio\u0301n_cabello.jpg"
+    ],
+
+    15: [
+        "keratina.jpg",
+        "queratina.jpg"
+    ]
+
+};
+
+
+function cargarFotoAlternativa(img, id) {
+
+    const servicio = servicios.find(s => s[0] === id);
+
+    const opciones = fotosAlternativas[id] || [servicio[5]];
+
+    const siguiente = Number(img.dataset.intento || 0) + 1;
+
+    img.dataset.intento = siguiente;
+
+    if (siguiente < opciones.length) {
+
+        img.src = encodeURIComponent(opciones[siguiente]);
+
+    } else {
+
+        img.onerror = null;
+
+        img.src = "logo_belleza.png";
+
+        img.alt = servicio[1] + " (foto no disponible)";
+
+        img.title = "Foto no disponible";
+
+    }
+}
+
+
+// MOSTRAR TODOS LOS SERVICIOS
+
 function mostrarServicios() {
+
     const catalogo = document.getElementById("catalogo");
 
     catalogo.innerHTML = servicios
+
         .filter(s => categoria === "Todos" || s[4] === categoria)
+
         .map(s => `
+
             <label class="servicio ${seleccionados.has(s[0]) ? "elegido" : ""}">
-                <img src="${s[5]}" alt="${s[1]}" loading="lazy">
+
+                <img
+                    src="${encodeURIComponent(s[5])}"
+                    alt="${s[1]}"
+                    loading="lazy"
+                    data-intento="0"
+                    onerror="cargarFotoAlternativa(this, ${s[0]})"
+                >
 
                 <div class="informacion">
-                    <div class="categoria">${s[4].toUpperCase()}</div>
-                    <div class="nombre">${s[1]}</div>
-                    <div class="precio">${moneda(s[2])}</div>
-                    <div class="duracion">${s[3]} minutos</div>
+
+                    <div class="categoria">
+                        ${s[4].toUpperCase()}
+                    </div>
+
+                    <div class="nombre">
+                        ${s[1]}
+                    </div>
+
+                    <div class="precio">
+                        ${moneda(s[2])}
+                    </div>
+
+                    <div class="duracion">
+                        ${s[3]} minutos
+                    </div>
+
                 </div>
 
-                <input type="checkbox"
+                <input
+                    type="checkbox"
                     aria-label="Seleccionar ${s[1]}"
                     ${seleccionados.has(s[0]) ? "checked" : ""}
-                    onchange="seleccionar(${s[0]})">
+                    onchange="seleccionar(${s[0]})"
+                >
+
             </label>
+
         `).join("");
 }
 
+
+// SELECCIONAR SERVICIOS
+
 function seleccionar(id) {
+
     if (seleccionados.has(id)) {
+
         seleccionados.delete(id);
+
     } else {
+
         seleccionados.add(id);
+
     }
 
     mostrarServicios();
+
     actualizarTotal();
+
 }
 
+
+// FILTROS DE CATEGORÍAS
+
 function filtrar(valor, boton) {
+
     categoria = valor;
 
     document.querySelectorAll(".filtros button")
+
         .forEach(b => b.classList.remove("activo"));
 
     boton.classList.add("activo");
 
     mostrarServicios();
+
 }
+
+
+// OBTENER SERVICIOS SELECCIONADOS
 
 function obtenerSeleccion() {
+
     return servicios.filter(s => seleccionados.has(s[0]));
+
 }
 
+
+// CALCULAR PRECIO Y DURACIÓN
+
 function actualizarTotal() {
+
     const lista = obtenerSeleccion();
 
     document.getElementById("cantidad").textContent =
+
         lista.length + " servicios seleccionados";
 
     document.getElementById("total").textContent =
+
         moneda(lista.reduce((total, s) => total + s[2], 0));
 
     document.getElementById("tiempo").textContent =
+
         lista.reduce((total, s) => total + s[3], 0) + " minutos";
+
 }
 
+
+// ABRIR FORMULARIO DE RESERVAS
+
 function abrirReserva() {
+
     const lista = obtenerSeleccion();
 
     if (!lista.length) {
+
         alert("Selecciona al menos un servicio.");
+
         return;
+
     }
 
     const hoy = new Intl.DateTimeFormat("en-CA", {
+
         timeZone: "America/Bogota",
+
         year: "numeric",
+
         month: "2-digit",
+
         day: "2-digit"
+
     }).formatToParts(new Date());
 
+
     const partes = Object.fromEntries(
+
         hoy.map(p => [p.type, p.value])
+
     );
 
+
     document.getElementById("fecha").min =
+
         `${partes.year}-${partes.month}-${partes.day}`;
 
+
     document.getElementById("detalle").innerHTML =
+
         lista.map(s => `
+
             <p>${s[1]} — ${moneda(s[2])}</p>
+
         `).join("") +
-        `<p>Duración: ${lista.reduce((t,s) => t+s[3],0)} minutos</p>
-         <h2>Total: ${moneda(lista.reduce((t,s) => t+s[2],0))}</h2>`;
+
+        `<p>
+            Duración: ${lista.reduce((t,s) => t+s[3],0)} minutos
+         </p>
+
+         <h2>
+            Total: ${moneda(lista.reduce((t,s) => t+s[2],0))}
+         </h2>`;
+
 
     document.getElementById("reserva").showModal();
+
 }
+
+
+// CONSULTAR MIS CITAS
 
 function abrirMisCitas() {
+
     document.getElementById("misCitas").showModal();
+
 }
 
+
 document.getElementById("formulario")
+
     .addEventListener("submit", e => e.preventDefault());
 
+
+// INICIAR PÁGINA
+
 mostrarServicios();
+
 actualizarTotal();
+
 </script>
 
 </body>
