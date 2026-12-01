@@ -16,7 +16,9 @@
     --dorado:#D8B451;
     --blanco:#F8EAF0;
 }
+
 * {box-sizing:border-box}
+
 body {
     margin:0;
     background:var(--negro);
@@ -24,6 +26,7 @@ body {
     font-family:Arial,sans-serif;
     padding-bottom:160px;
 }
+
 header {
     text-align:center;
     padding:32px 18px;
@@ -31,6 +34,7 @@ header {
     border-bottom:1px solid var(--dorado);
     border-radius:0 0 30px 30px;
 }
+
 .logo {
     width:165px;
     height:165px;
@@ -40,24 +44,29 @@ header {
     background:#080608;
     box-shadow:0 0 25px #d8b45125;
 }
+
 h1 {
     color:var(--rosa);
     font-size:clamp(25px,5vw,36px);
     letter-spacing:2px;
     margin-bottom:8px;
 }
+
 .eslogan {
     color:var(--dorado);
     font-family:Georgia,serif;
     font-style:italic;
     font-size:19px;
 }
+
 main {
     max-width:950px;
     margin:auto;
     padding:20px 15px;
 }
+
 h2,h3 {color:var(--dorado)}
+
 button {
     cursor:pointer;
     font-family:inherit;
@@ -65,40 +74,48 @@ button {
     border-radius:14px;
     padding:14px;
 }
+
 button:disabled {
     opacity:.5;
     cursor:not-allowed;
 }
+
 .rosa {
     background:var(--rosa);
     color:white;
     border:none;
     width:100%;
 }
+
 .dorado {
     background:transparent;
     color:var(--dorado);
     border:1px solid var(--dorado);
 }
+
 .filtros {
     display:flex;
     gap:8px;
     margin:20px 0;
 }
+
 .filtros button {
     flex:1;
     background:var(--tarjeta);
     border:1px solid var(--dorado);
     color:var(--blanco);
 }
+
 .filtros .activo {
     background:var(--rosa);
 }
+
 #catalogo {
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
     gap:14px;
 }
+
 .servicio {
     display:flex;
     align-items:center;
@@ -109,10 +126,12 @@ button:disabled {
     padding:12px;
     cursor:pointer;
 }
+
 .servicio.elegido {
     background:#3A1B2A;
     border-color:var(--dorado);
 }
+
 .servicio img {
     width:105px;
     height:105px;
@@ -121,32 +140,39 @@ button:disabled {
     border-radius:13px;
     border:1px solid var(--dorado);
 }
+
 .informacion {flex:1}
+
 .categoria {
     color:#ef75a4;
     font-size:10px;
     letter-spacing:1px;
     font-weight:bold;
 }
+
 .nombre {
     font-size:15px;
     margin:7px 0;
 }
+
 .precio {
     color:var(--dorado);
     font-size:18px;
     font-weight:bold;
 }
+
 .duracion {
     color:#ccc;
     font-size:12px;
     margin-top:6px;
 }
+
 input[type="checkbox"] {
     accent-color:var(--rosa);
     width:22px;
     height:22px;
 }
+
 .resumen {
     position:fixed;
     bottom:0;
@@ -158,21 +184,25 @@ input[type="checkbox"] {
     padding:15px;
     box-shadow:0 -5px 25px #0008;
 }
+
 .resumen-interior {
     max-width:920px;
     margin:auto;
 }
+
 .total-fila {
     display:flex;
     justify-content:space-between;
     align-items:center;
     margin-bottom:12px;
 }
+
 #total {
     color:var(--dorado);
     font-size:25px;
     font-weight:bold;
 }
+
 dialog {
     background:var(--negro);
     color:var(--blanco);
@@ -183,14 +213,17 @@ dialog {
     padding:22px;
     overflow:auto;
 }
+
 dialog::backdrop {
     background:#000c;
 }
+
 label.campo {
     display:block;
     margin:14px 0;
     color:var(--dorado);
 }
+
 .campo input,.campo select {
     display:block;
     width:100%;
@@ -203,6 +236,7 @@ label.campo {
     font-size:16px;
     color-scheme:dark;
 }
+
 .cancelar {
     background:transparent;
     color:#ccc;
@@ -210,17 +244,20 @@ label.campo {
     width:100%;
     margin-top:8px;
 }
+
 .aviso {
     font-size:13px;
     color:#ccc;
     line-height:1.6;
 }
+
 footer {
     text-align:center;
     color:var(--dorado);
     font-size:12px;
     padding:25px;
 }
+
 .cita {
     background:var(--tarjeta);
     border:1px solid #d8b45165;
@@ -229,13 +266,16 @@ footer {
     margin-bottom:14px;
     overflow-wrap:anywhere;
 }
+
 .estado {
     color:var(--dorado);
     font-weight:bold;
 }
+
 .confirmada {color:#81d69b}
 .pendiente {color:#D8B451}
 .cancelada {color:#ef8181}
+
 .enlace {
     display:block;
     text-align:center;
@@ -370,9 +410,10 @@ footer {
         </p>
 
         <p class="aviso">
-            Atendemos de lunes a sábado,
-            de 9:00 a. m. a 7:00 p. m.
-            No atendemos domingos ni festivos.
+            <strong>Horarios de atención:</strong><br>
+            Lunes a sábado: 9:00 a. m. a 7:00 p. m.<br>
+            Domingos: 9:00 a. m. a 6:00 p. m.<br>
+            No atendemos días festivos.
         </p>
 
         <h3>Servicios solicitados</h3>
@@ -749,6 +790,9 @@ function esFestivo(fecha) {
     return festivos.has(fecha);
 }
 
+// Los domingos están habilitados.
+// Los festivos y las fechas pasadas siguen bloqueados.
+
 function fechaValida(fecha) {
 
     if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
@@ -762,8 +806,17 @@ function fechaValida(fecha) {
     if(fechaISO(dia)!==fecha) return false;
 
     return fecha>=ahoraBogota().fecha
-        && dia.getUTCDay()!==0
         && !esFestivo(fecha);
+}
+
+// Domingo: cierre a las 6:00 p. m.
+// Lunes a sábado: cierre a las 7:00 p. m.
+
+function horaCierre(fecha) {
+
+    const dia = new Date(fecha+"T12:00:00Z");
+
+    return dia.getUTCDay()===0 ? 1080 : 1140;
 }
 
 function citaAunNoComenzo(fecha,hora) {
@@ -955,7 +1008,7 @@ async function consultarHorarios() {
     if(!fechaValida(fecha)) {
 
         aviso.textContent =
-            "Fecha no disponible. No atendemos domingos, festivos ni fechas pasadas.";
+            "Fecha no disponible. No atendemos festivos ni fechas pasadas.";
 
         return;
     }
@@ -989,9 +1042,11 @@ async function consultarHorarios() {
 
         const ahora = ahoraBogota();
 
+        const cierre = horaCierre(fecha);
+
         for(
             let inicio=540;
-            duracion>0 && inicio+duracion<=1140;
+            duracion>0 && inicio+duracion<=cierre;
             inicio+=60
         ) {
 
@@ -1149,7 +1204,7 @@ formulario.addEventListener("submit",async e=>{
         || !horariosValidos.has(hora)
         || !citaAunNoComenzo(fecha,hora)
         || duracion<=0
-        || inicio+duracion>1140
+        || inicio+duracion>horaCierre(fecha)
     ) {
 
         alert("Selecciona una fecha y un horario disponibles.");
@@ -1224,6 +1279,7 @@ formulario.addEventListener("submit",async e=>{
             if(
                 !fechaValida(fecha)
                 || !citaAunNoComenzo(fecha,hora)
+                || inicio+duracion>horaCierre(fecha)
             ) {
 
                 throw new Error("HORARIO_VENCIDO");
