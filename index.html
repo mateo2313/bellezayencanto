@@ -718,5 +718,184 @@ actualizarTotal();
 
 </script>
 
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInAnonymously
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    query,
+    where,
+    getDocsFromServer
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyA0DljR3AsdZYXOMkLEImW9xyr3Yu7rYYQ",
+    authDomain: "mateo23-a2814.firebaseapp.com",
+    projectId: "mateo23-a2814",
+    storageBucket: "mateo23-a2814.firebasestorage.app",
+    messagingSenderId: "762096084006",
+    appId: "1:762096084006:web:f0071ee2a8aff44937b2e7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const campoFecha = document.getElementById("fecha");
+const campoHora = document.getElementById("hora");
+
+const avisoConexion = document.createElement("p");
+
+avisoConexion.className = "aviso";
+avisoConexion.textContent = "Conectando con Firebase...";
+
+campoHora.parentElement.after(avisoConexion);
+
+async function conectarFirebase() {
+    await auth.authStateReady();
+
+    if (!auth.currentUser) {
+        await signInAnonymously(auth);
+    }
+
+    if (!auth.currentUser?.isAnonymous) {
+        throw new Error("La sesión no es de cliente.");
+    }
+}
+
+const conexion = conectarFirebase();
+
+conexion.then(() => {
+    avisoConexion.textContent =
+        "Conexión con Firebase establecida.";
+}).catch(error => {
+    avisoConexion.textContent =
+        "Error de conexión con Firebase.";
+    console.error(error);
+});
+
+let consultaActual = 0;
+
+async function consultarHorarios() {
+
+    const numeroConsulta = ++consultaActual;
+    const fecha = campoFecha.value;
+
+    campoHora.disabled = true;
+    campoHora.innerHTML = "";
+
+    if (!fecha) return;
+
+    avisoConexion.textContent =
+        "Consultando horarios en Firebase...";
+
+    try {
+
+        await conexion;
+
+        const consulta = query(
+            collection(db, "ocupacion"),
+            where("fecha", "==", fecha)
+        );
+
+        const resultado =
+            await getDocsFromServer(consulta);
+
+        if (numeroConsulta !== consultaActual) return;
+
+        const ocupados = new Set();
+
+        resultado.forEach(documento => {
+            ocupados.add(documento.data().minuto);
+        });
+
+        const duracion = obtenerSeleccion()
+            .reduce((total, s) => total + s[3], 0);
+
+        const opciones = [];
+
+        for (
+            let inicio = 540;
+            inicio + duracion <= 1140;
+            inicio += 60
+        ) {
+
+            let disponible = true;
+
+            for (
+                let minuto = inicio;
+                minuto < inicio + duracion;
+                minuto += 15
+            ) {
+                if (ocupados.has(minuto)) {
+                    disponible = false;
+                    break;
+                }
+            }
+
+            if (disponible && duracion > 0) {
+
+                const hora24 = inicio / 60;
+
+                const texto =
+                    (hora24 % 12 || 12) +
+                    ":00 " +
+                    (hora24 < 12 ? "a. m." : "p. m.");
+
+                opciones.push(texto);
+            }
+        }
+
+        campoHora.add(new Option(
+            "Horarios de prueba", ""
+        ));
+
+        opciones.forEach(hora => {
+            campoHora.add(new Option(hora, hora));
+        });
+
+        campoHora.disabled = opciones.length === 0;
+
+        avisoConexion.textContent =
+            "Firebase conectado. " +
+            ocupados.size +
+            " bloques ocupados y " +
+            opciones.length +
+            " horarios preliminares disponibles.";
+
+    } catch (error) {
+
+        if (numeroConsulta !== consultaActual) return;
+
+        avisoConexion.textContent =
+            "No se pudieron consultar los horarios: " +
+            error.code;
+
+        console.error(error);
+    }
+}
+
+campoFecha.addEventListener(
+    "change",
+    consultarHorarios
+);
+
+document.getElementById("reserva")
+    .addEventListener("close", () => {
+        consultaActual++;
+        campoFecha.value = "";
+        campoHora.innerHTML = "";
+        campoHora.disabled = true;
+    });
+
+</script>
+
 </body>
 </html>
