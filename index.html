@@ -10,259 +10,239 @@
 
 <style>
 :root {
-    --negro: #080608;
-    --tarjeta: #1B151A;
-    --rosa: #C72C68;
-    --dorado: #D8B451;
-    --blanco: #F8EAF0;
+    --negro:#080608;
+    --tarjeta:#1B151A;
+    --rosa:#C72C68;
+    --dorado:#D8B451;
+    --blanco:#F8EAF0;
 }
-
-* {
-    box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-    margin: 0;
-    background: var(--negro);
-    color: var(--blanco);
-    font-family: Arial, sans-serif;
-    padding-bottom: 160px;
+    margin:0;
+    background:var(--negro);
+    color:var(--blanco);
+    font-family:Arial,sans-serif;
+    padding-bottom:160px;
 }
-
 header {
-    text-align: center;
-    padding: 32px 18px;
-    background: linear-gradient(145deg, #24151e, #080608);
-    border-bottom: 1px solid var(--dorado);
-    border-radius: 0 0 30px 30px;
+    text-align:center;
+    padding:32px 18px;
+    background:linear-gradient(145deg,#24151e,#080608);
+    border-bottom:1px solid var(--dorado);
+    border-radius:0 0 30px 30px;
 }
-
 .logo {
-    width: 165px;
-    height: 165px;
-    object-fit: contain;
-    border: 3px solid var(--dorado);
-    border-radius: 50%;
-    background: #080608;
-    box-shadow: 0 0 25px #d8b45125;
+    width:165px;
+    height:165px;
+    object-fit:contain;
+    border:3px solid var(--dorado);
+    border-radius:50%;
+    background:#080608;
+    box-shadow:0 0 25px #d8b45125;
 }
-
 h1 {
-    color: var(--rosa);
-    font-size: clamp(25px, 5vw, 36px);
-    letter-spacing: 2px;
-    margin-bottom: 8px;
+    color:var(--rosa);
+    font-size:clamp(25px,5vw,36px);
+    letter-spacing:2px;
+    margin-bottom:8px;
 }
-
 .eslogan {
-    color: var(--dorado);
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 19px;
+    color:var(--dorado);
+    font-family:Georgia,serif;
+    font-style:italic;
+    font-size:19px;
 }
-
 main {
-    max-width: 950px;
-    margin: auto;
-    padding: 20px 15px;
+    max-width:950px;
+    margin:auto;
+    padding:20px 15px;
 }
-
-h2 {
-    color: var(--dorado);
-}
-
+h2,h3 {color:var(--dorado)}
 button {
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: bold;
-    border-radius: 14px;
-    padding: 14px;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:bold;
+    border-radius:14px;
+    padding:14px;
 }
-
 button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+    opacity:.5;
+    cursor:not-allowed;
 }
-
 .rosa {
-    background: var(--rosa);
-    color: white;
-    border: none;
-    width: 100%;
+    background:var(--rosa);
+    color:white;
+    border:none;
+    width:100%;
 }
-
 .dorado {
-    background: transparent;
-    color: var(--dorado);
-    border: 1px solid var(--dorado);
+    background:transparent;
+    color:var(--dorado);
+    border:1px solid var(--dorado);
 }
-
 .filtros {
-    display: flex;
-    gap: 8px;
-    margin: 20px 0;
+    display:flex;
+    gap:8px;
+    margin:20px 0;
 }
-
 .filtros button {
-    flex: 1;
-    background: var(--tarjeta);
-    border: 1px solid var(--dorado);
-    color: var(--blanco);
+    flex:1;
+    background:var(--tarjeta);
+    border:1px solid var(--dorado);
+    color:var(--blanco);
 }
-
 .filtros .activo {
-    background: var(--rosa);
+    background:var(--rosa);
 }
-
 #catalogo {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 14px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+    gap:14px;
 }
-
 .servicio {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    background: var(--tarjeta);
-    border: 1px solid #d8b45165;
-    border-radius: 18px;
-    padding: 12px;
-    cursor: pointer;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    background:var(--tarjeta);
+    border:1px solid #d8b45165;
+    border-radius:18px;
+    padding:12px;
+    cursor:pointer;
 }
-
 .servicio.elegido {
-    background: #3A1B2A;
-    border-color: var(--dorado);
+    background:#3A1B2A;
+    border-color:var(--dorado);
 }
-
 .servicio img {
-    width: 105px;
-    height: 105px;
-    object-fit: cover;
-    flex-shrink: 0;
-    border-radius: 13px;
-    border: 1px solid var(--dorado);
+    width:105px;
+    height:105px;
+    object-fit:cover;
+    flex-shrink:0;
+    border-radius:13px;
+    border:1px solid var(--dorado);
 }
-
-.informacion {
-    flex: 1;
-}
-
+.informacion {flex:1}
 .categoria {
-    color: #ef75a4;
-    font-size: 10px;
-    letter-spacing: 1px;
-    font-weight: bold;
+    color:#ef75a4;
+    font-size:10px;
+    letter-spacing:1px;
+    font-weight:bold;
 }
-
 .nombre {
-    font-size: 15px;
-    margin: 7px 0;
+    font-size:15px;
+    margin:7px 0;
 }
-
 .precio {
-    color: var(--dorado);
-    font-size: 18px;
-    font-weight: bold;
+    color:var(--dorado);
+    font-size:18px;
+    font-weight:bold;
 }
-
 .duracion {
-    color: #ccc;
-    font-size: 12px;
-    margin-top: 6px;
+    color:#ccc;
+    font-size:12px;
+    margin-top:6px;
 }
-
 input[type="checkbox"] {
-    accent-color: var(--rosa);
-    width: 22px;
-    height: 22px;
+    accent-color:var(--rosa);
+    width:22px;
+    height:22px;
 }
-
 .resumen {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: var(--tarjeta);
-    border-top: 1px solid var(--dorado);
-    border-radius: 22px 22px 0 0;
-    padding: 15px;
-    box-shadow: 0 -5px 25px #0008;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:var(--tarjeta);
+    border-top:1px solid var(--dorado);
+    border-radius:22px 22px 0 0;
+    padding:15px;
+    box-shadow:0 -5px 25px #0008;
 }
-
 .resumen-interior {
-    max-width: 920px;
-    margin: auto;
+    max-width:920px;
+    margin:auto;
 }
-
 .total-fila {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
 }
-
 #total {
-    color: var(--dorado);
-    font-size: 25px;
-    font-weight: bold;
+    color:var(--dorado);
+    font-size:25px;
+    font-weight:bold;
 }
-
 dialog {
-    background: var(--negro);
-    color: var(--blanco);
-    border: 1px solid var(--dorado);
-    border-radius: 22px;
-    width: min(94%, 480px);
-    max-height: 90vh;
-    padding: 22px;
-    overflow: auto;
+    background:var(--negro);
+    color:var(--blanco);
+    border:1px solid var(--dorado);
+    border-radius:22px;
+    width:min(94%,480px);
+    max-height:90vh;
+    padding:22px;
+    overflow:auto;
 }
-
 dialog::backdrop {
-    background: #000c;
+    background:#000c;
 }
-
 label.campo {
-    display: block;
-    margin: 14px 0;
-    color: var(--dorado);
+    display:block;
+    margin:14px 0;
+    color:var(--dorado);
 }
-
-.campo input,
-.campo select {
-    display: block;
-    width: 100%;
-    margin-top: 7px;
-    background: var(--tarjeta);
-    color: var(--blanco);
-    border: 1px solid #795365;
-    border-radius: 12px;
-    padding: 13px;
-    font-size: 16px;
-    color-scheme: dark;
+.campo input,.campo select {
+    display:block;
+    width:100%;
+    margin-top:7px;
+    background:var(--tarjeta);
+    color:var(--blanco);
+    border:1px solid #795365;
+    border-radius:12px;
+    padding:13px;
+    font-size:16px;
+    color-scheme:dark;
 }
-
 .cancelar {
-    background: transparent;
-    color: #ccc;
-    border: none;
-    width: 100%;
-    margin-top: 8px;
+    background:transparent;
+    color:#ccc;
+    border:none;
+    width:100%;
+    margin-top:8px;
 }
-
 .aviso {
-    font-size: 13px;
-    color: #ccc;
-    line-height: 1.6;
+    font-size:13px;
+    color:#ccc;
+    line-height:1.6;
 }
-
 footer {
-    text-align: center;
-    color: var(--dorado);
-    font-size: 12px;
-    padding: 25px;
+    text-align:center;
+    color:var(--dorado);
+    font-size:12px;
+    padding:25px;
+}
+.cita {
+    background:var(--tarjeta);
+    border:1px solid #d8b45165;
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:14px;
+    overflow-wrap:anywhere;
+}
+.estado {
+    color:var(--dorado);
+    font-weight:bold;
+}
+.confirmada {color:#81d69b}
+.pendiente {color:#D8B451}
+.cancelada {color:#ef8181}
+.enlace {
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    padding:15px;
+    border-radius:14px;
+    margin:12px 0;
 }
 </style>
 </head>
@@ -271,11 +251,13 @@ footer {
 
 <header>
     <img class="logo" src="logo_belleza.png"
-         alt="Logo Belleza y Encanto">
+         alt="Belleza y Encanto">
 
     <h1>BELLEZA Y ENCANTO</h1>
 
-    <p class="eslogan">Tu belleza, nuestro encanto</p>
+    <p class="eslogan">
+        Tu belleza, nuestro encanto
+    </p>
 
     <p>Reserva tu momento especial de belleza</p>
 
@@ -292,15 +274,15 @@ footer {
     </p>
 
     <div class="filtros">
-        <button class="activo" onclick="filtrar('Todos', this)">
+        <button class="activo" onclick="filtrar('Todos',this)">
             Todos
         </button>
 
-        <button onclick="filtrar('Uñas', this)">
+        <button onclick="filtrar('Uñas',this)">
             Uñas
         </button>
 
-        <button onclick="filtrar('Peluquería', this)">
+        <button onclick="filtrar('Peluquería',this)">
             Peluquería
         </button>
     </div>
@@ -314,6 +296,7 @@ footer {
 
 <div class="resumen">
     <div class="resumen-interior">
+
         <div class="total-fila">
             <div>
                 <small style="color:#D8B451">
@@ -324,7 +307,9 @@ footer {
                     0 servicios seleccionados
                 </div>
 
-                <small id="tiempo">0 minutos</small>
+                <small id="tiempo">
+                    0 minutos
+                </small>
             </div>
 
             <span id="total">$0</span>
@@ -333,6 +318,7 @@ footer {
         <button class="rosa" onclick="abrirReserva()">
             CONTINUAR CON MI CITA ✨
         </button>
+
     </div>
 </div>
 
@@ -350,13 +336,19 @@ footer {
 
         <label class="campo">
             Nombre completo
-            <input id="nombre" autocomplete="name" required>
+            <input id="nombre"
+                   autocomplete="name"
+                   maxlength="150"
+                   required>
         </label>
 
         <label class="campo">
             Número de teléfono
-            <input id="telefono" type="tel"
-                   autocomplete="tel" required>
+            <input id="telefono"
+                   type="tel"
+                   autocomplete="tel"
+                   maxlength="30"
+                   required>
         </label>
 
         <label class="campo">
@@ -368,19 +360,22 @@ footer {
             Horario de la cita
             <select id="hora" required disabled>
                 <option value="">
-                    Pendiente de conexión
+                    Selecciona una fecha
                 </option>
             </select>
         </label>
 
-        <p class="aviso">
-            Atendemos de lunes a sábado.
-            Los domingos y festivos no están disponibles.
+        <p class="aviso" id="avisoConexion">
+            Conectando con Firebase...
         </p>
 
-        <h3 style="color:#D8B451">
-            Servicios solicitados
-        </h3>
+        <p class="aviso">
+            Atendemos de lunes a sábado,
+            de 9:00 a. m. a 7:00 p. m.
+            No atendemos domingos ni festivos.
+        </p>
+
+        <h3>Servicios solicitados</h3>
 
         <div id="detalle"></div>
 
@@ -395,21 +390,28 @@ footer {
             </select>
         </label>
 
-        <button class="rosa" type="submit" disabled>
+        <p class="aviso">
+            Tus datos serán utilizados para gestionar
+            tu cita. La solicitud quedará pendiente
+            de confirmación por la administradora.
+        </p>
+
+        <button id="confirmar"
+                class="rosa"
+                type="submit"
+                disabled>
             CONFIRMAR CITA WHATSAPP
         </button>
 
-        <p class="aviso">
-            Las reservas se habilitarán cuando conectemos
-            el sistema de disponibilidad.
-        </p>
-
-        <button class="cancelar" type="button"
+        <button id="cerrarReserva"
+                class="cancelar"
+                type="button"
                 onclick="document.getElementById('reserva').close()">
-            Cancelar
+            Volver
         </button>
 
     </form>
+
 </dialog>
 
 <dialog id="misCitas">
@@ -417,10 +419,14 @@ footer {
     <h2>MIS CITAS</h2>
 
     <p class="aviso">
-        La consulta y cancelación de citas estará
-        disponible al completar la conexión segura
-        con Firebase.
+        Consulta las citas realizadas desde este navegador.
+        Si borras sus datos o cambias de dispositivo,
+        podrías perder el acceso a tus citas.
     </p>
+
+    <div id="listaCitas">
+        Consultando citas...
+    </div>
 
     <button class="cancelar"
             onclick="document.getElementById('misCitas').close()">
@@ -429,9 +435,35 @@ footer {
 
 </dialog>
 
-<script>
+<dialog id="exito">
 
-// LISTA COMPLETA DE SERVICIOS
+    <h2>¡SOLICITUD REGISTRADA! ✨</h2>
+
+    <p>
+        Tu cita quedó registrada y está pendiente
+        de confirmación.
+    </p>
+
+    <p class="aviso">
+        Envía el mensaje por WhatsApp para que
+        la administradora pueda atender tu solicitud.
+    </p>
+
+    <a id="enlaceWhatsapp"
+       class="rosa enlace"
+       target="_blank"
+       rel="noopener noreferrer">
+        ABRIR WHATSAPP
+    </a>
+
+    <button class="cancelar"
+            onclick="document.getElementById('exito').close()">
+        Volver al inicio
+    </button>
+
+</dialog>
+
+<script>
 
 const servicios = [
     [1,"Manicura semipermanente",35000,90,"Uñas","manicura_semipermanente.jpg"],
@@ -456,83 +488,64 @@ const seleccionados = new Set();
 let categoria = "Todos";
 
 const moneda = valor =>
-    "$" + valor.toLocaleString("es-CO");
-
-
-// CORRECCIÓN DE FOTOGRAFÍAS
-// Busca nombres alternativos con tilde y sin tilde.
+    "$" + Number(valor).toLocaleString("es-CO");
 
 const fotosAlternativas = {
-
-    10: [
+    10:[
         "aplicacion_tinte.jpg",
         "aplicación_tinte.jpg",
         "aplicacio\u0301n_tinte.jpg"
     ],
-
-    11: [
+    11:[
         "hidratacion_cabello.jpg",
         "hidratación_cabello.jpg",
         "hidratacio\u0301n_cabello.jpg"
     ],
-
-    15: [
+    15:[
         "keratina.jpg",
         "queratina.jpg"
     ]
-
 };
 
+function cargarFotoAlternativa(img,id) {
 
-function cargarFotoAlternativa(img, id) {
+    const servicio = servicios.find(s=>s[0]===id);
 
-    const servicio = servicios.find(s => s[0] === id);
+    const opciones =
+        fotosAlternativas[id] || [servicio[5]];
 
-    const opciones = fotosAlternativas[id] || [servicio[5]];
-
-    const siguiente = Number(img.dataset.intento || 0) + 1;
+    const siguiente =
+        Number(img.dataset.intento || 0)+1;
 
     img.dataset.intento = siguiente;
 
-    if (siguiente < opciones.length) {
+    if(siguiente < opciones.length) {
 
-        img.src = encodeURIComponent(opciones[siguiente]);
+        img.src =
+            encodeURIComponent(opciones[siguiente]);
 
     } else {
 
         img.onerror = null;
-
         img.src = "logo_belleza.png";
-
-        img.alt = servicio[1] + " (foto no disponible)";
-
-        img.title = "Foto no disponible";
-
+        img.alt = servicio[1]+" (foto no disponible)";
     }
 }
 
-
-// MOSTRAR TODOS LOS SERVICIOS
-
 function mostrarServicios() {
 
-    const catalogo = document.getElementById("catalogo");
+    document.getElementById("catalogo").innerHTML =
+        servicios
+        .filter(s=>categoria==="Todos" || s[4]===categoria)
+        .map(s=>`
 
-    catalogo.innerHTML = servicios
+            <label class="servicio ${seleccionados.has(s[0])?"elegido":""}">
 
-        .filter(s => categoria === "Todos" || s[4] === categoria)
-
-        .map(s => `
-
-            <label class="servicio ${seleccionados.has(s[0]) ? "elegido" : ""}">
-
-                <img
-                    src="${encodeURIComponent(s[5])}"
-                    alt="${s[1]}"
-                    loading="lazy"
-                    data-intento="0"
-                    onerror="cargarFotoAlternativa(this, ${s[0]})"
-                >
+                <img src="${encodeURIComponent(s[5])}"
+                     alt="${s[1]}"
+                     loading="lazy"
+                     data-intento="0"
+                     onerror="cargarFotoAlternativa(this,${s[0]})">
 
                 <div class="informacion">
 
@@ -554,329 +567,484 @@ function mostrarServicios() {
 
                 </div>
 
-                <input
-                    type="checkbox"
-                    aria-label="Seleccionar ${s[1]}"
-                    ${seleccionados.has(s[0]) ? "checked" : ""}
-                    onchange="seleccionar(${s[0]})"
-                >
+                <input type="checkbox"
+                       aria-label="Seleccionar ${s[1]}"
+                       ${seleccionados.has(s[0])?"checked":""}
+                       onchange="seleccionar(${s[0]})">
 
             </label>
 
         `).join("");
 }
 
-
-// SELECCIONAR SERVICIOS
-
 function seleccionar(id) {
 
-    if (seleccionados.has(id)) {
-
+    if(seleccionados.has(id)) {
         seleccionados.delete(id);
-
     } else {
-
         seleccionados.add(id);
-
     }
 
     mostrarServicios();
-
     actualizarTotal();
-
 }
 
-
-// FILTROS DE CATEGORÍAS
-
-function filtrar(valor, boton) {
+function filtrar(valor,boton) {
 
     categoria = valor;
 
     document.querySelectorAll(".filtros button")
-
-        .forEach(b => b.classList.remove("activo"));
+        .forEach(b=>b.classList.remove("activo"));
 
     boton.classList.add("activo");
 
     mostrarServicios();
-
 }
-
-
-// OBTENER SERVICIOS SELECCIONADOS
 
 function obtenerSeleccion() {
-
-    return servicios.filter(s => seleccionados.has(s[0]));
-
+    return servicios.filter(s=>seleccionados.has(s[0]));
 }
-
-
-// CALCULAR PRECIO Y DURACIÓN
 
 function actualizarTotal() {
 
     const lista = obtenerSeleccion();
 
     document.getElementById("cantidad").textContent =
-
-        lista.length + " servicios seleccionados";
+        lista.length+" servicios seleccionados";
 
     document.getElementById("total").textContent =
-
-        moneda(lista.reduce((total, s) => total + s[2], 0));
+        moneda(lista.reduce((t,s)=>t+s[2],0));
 
     document.getElementById("tiempo").textContent =
-
-        lista.reduce((total, s) => total + s[3], 0) + " minutos";
-
+        lista.reduce((t,s)=>t+s[3],0)+" minutos";
 }
 
+function ahoraBogota() {
 
-// ABRIR FORMULARIO DE RESERVAS
+    const partes = new Intl.DateTimeFormat("en-CA",{
+        timeZone:"America/Bogota",
+        year:"numeric",
+        month:"2-digit",
+        day:"2-digit",
+        hour:"2-digit",
+        minute:"2-digit",
+        hourCycle:"h23"
+    }).formatToParts(new Date());
+
+    const p = Object.fromEntries(
+        partes.map(x=>[x.type,x.value])
+    );
+
+    return {
+        fecha:`${p.year}-${p.month}-${p.day}`,
+        minuto:Number(p.hour)*60+Number(p.minute)
+    };
+}
+
+function horaTexto(minuto) {
+
+    const h = Math.floor(minuto/60);
+
+    return (h%12||12)+":00 "+
+        (h<12?"a. m.":"p. m.");
+}
+
+function horaAMinutos(texto) {
+
+    for(let m=540;m<=1140;m+=60) {
+
+        if(horaTexto(m)===texto) return m;
+    }
+
+    return null;
+}
+
+function fechaISO(fecha) {
+    return fecha.toISOString().slice(0,10);
+}
+
+function sumarDias(fecha,dias) {
+
+    const nueva = new Date(fecha.getTime());
+
+    nueva.setUTCDate(nueva.getUTCDate()+dias);
+
+    return nueva;
+}
+
+function siguienteLunes(fecha) {
+
+    return sumarDias(
+        fecha,
+        (8-fecha.getUTCDay())%7
+    );
+}
+
+function domingoPascua(anio) {
+
+    const a=anio%19;
+    const b=Math.floor(anio/100);
+    const c=anio%100;
+    const d=Math.floor(b/4);
+    const e=b%4;
+    const f=Math.floor((b+8)/25);
+    const g=Math.floor((b-f+1)/3);
+    const h=(19*a+b-d-g+15)%30;
+    const i=Math.floor(c/4);
+    const k=c%4;
+    const l=(32+2*e+2*i-h-k)%7;
+    const m=Math.floor((a+11*h+22*l)/451);
+    const mes=Math.floor((h+l-7*m+114)/31);
+    const dia=(h+l-7*m+114)%31+1;
+
+    return new Date(Date.UTC(anio,mes-1,dia));
+}
+
+function esFestivo(fecha) {
+
+    const anio = Number(fecha.slice(0,4));
+
+    const festivos = new Set();
+
+    const fijos = [
+        [1,1],[5,1],[7,20],
+        [8,7],[12,8],[12,25]
+    ];
+
+    const trasladados = [
+        [1,6],[3,19],[6,29],
+        [8,15],[10,12],[11,1],[11,11]
+    ];
+
+    fijos.forEach(([mes,dia])=>{
+
+        festivos.add(fechaISO(
+            new Date(Date.UTC(anio,mes-1,dia))
+        ));
+    });
+
+    trasladados.forEach(([mes,dia])=>{
+
+        festivos.add(fechaISO(siguienteLunes(
+            new Date(Date.UTC(anio,mes-1,dia))
+        )));
+    });
+
+    const pascua = domingoPascua(anio);
+
+    [-3,-2].forEach(d=>{
+
+        festivos.add(
+            fechaISO(sumarDias(pascua,d))
+        );
+    });
+
+    [39,60,68].forEach(d=>{
+
+        festivos.add(fechaISO(
+            siguienteLunes(sumarDias(pascua,d))
+        ));
+    });
+
+    return festivos.has(fecha);
+}
+
+function fechaValida(fecha) {
+
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+        return false;
+    }
+
+    const dia = new Date(fecha+"T12:00:00Z");
+
+    if(!Number.isFinite(dia.getTime())) return false;
+
+    if(fechaISO(dia)!==fecha) return false;
+
+    return fecha>=ahoraBogota().fecha
+        && dia.getUTCDay()!==0
+        && !esFestivo(fecha);
+}
+
+function citaAunNoComenzo(fecha,hora) {
+
+    const ahora = ahoraBogota();
+    const minuto = horaAMinutos(hora);
+
+    return fecha>ahora.fecha
+        || (
+            fecha===ahora.fecha
+            && minuto!==null
+            && minuto>ahora.minuto
+        );
+}
 
 function abrirReserva() {
 
     const lista = obtenerSeleccion();
 
-    if (!lista.length) {
+    if(!lista.length) {
 
         alert("Selecciona al menos un servicio.");
-
         return;
-
     }
 
-    const hoy = new Intl.DateTimeFormat("en-CA", {
+    const duracion =
+        lista.reduce((t,s)=>t+s[3],0);
 
-        timeZone: "America/Bogota",
+    if(duracion>600) {
 
-        year: "numeric",
-
-        month: "2-digit",
-
-        day: "2-digit"
-
-    }).formatToParts(new Date());
-
-
-    const partes = Object.fromEntries(
-
-        hoy.map(p => [p.type, p.value])
-
-    );
-
+        alert("Los servicios seleccionados superan nuestra jornada de atención.");
+        return;
+    }
 
     document.getElementById("fecha").min =
-
-        `${partes.year}-${partes.month}-${partes.day}`;
-
+        ahoraBogota().fecha;
 
     document.getElementById("detalle").innerHTML =
-
-        lista.map(s => `
-
+        lista.map(s=>`
             <p>${s[1]} — ${moneda(s[2])}</p>
-
-        `).join("") +
-
-        `<p>
-            Duración: ${lista.reduce((t,s) => t+s[3],0)} minutos
-         </p>
-
-         <h2>
-            Total: ${moneda(lista.reduce((t,s) => t+s[2],0))}
-         </h2>`;
-
+        `).join("")+
+        `<p>Duración: ${duracion} minutos</p>
+         <h2>Total: ${moneda(lista.reduce((t,s)=>t+s[2],0))}</h2>`;
 
     document.getElementById("reserva").showModal();
-
 }
-
-
-// CONSULTAR MIS CITAS
 
 function abrirMisCitas() {
-
     document.getElementById("misCitas").showModal();
-
+    document.dispatchEvent(new Event("consultarMisCitas"));
 }
 
-
-document.getElementById("formulario")
-
-    .addEventListener("submit", e => e.preventDefault());
-
-
-// INICIAR PÁGINA
-
 mostrarServicios();
-
 actualizarTotal();
 
 </script>
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
     getAuth,
-    signInAnonymously
+    signInAnonymously,
+    browserLocalPersistence,
+    setPersistence
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
     getFirestore,
     collection,
+    doc,
     query,
     where,
-    getDocsFromServer
+    getDocsFromServer,
+    runTransaction,
+    writeBatch,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyA0DljR3AsdZYXOMkLEImW9xyr3Yu7rYYQ",
-    authDomain: "mateo23-a2814.firebaseapp.com",
-    projectId: "mateo23-a2814",
-    storageBucket: "mateo23-a2814.firebasestorage.app",
-    messagingSenderId: "762096084006",
-    appId: "1:762096084006:web:f0071ee2a8aff44937b2e7"
+    apiKey:"AIzaSyA0DljR3AsdZYXOMkLEImW9xyr3Yu7rYYQ",
+    authDomain:"mateo23-a2814.firebaseapp.com",
+    projectId:"mateo23-a2814",
+    storageBucket:"mateo23-a2814.firebasestorage.app",
+    messagingSenderId:"762096084006",
+    appId:"1:762096084006:web:f0071ee2a8aff44937b2e7"
 };
 
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
 
+const WHATSAPP_ADMIN = "573170339527";
+
 const campoFecha = document.getElementById("fecha");
+
 const campoHora = document.getElementById("hora");
 
-const avisoConexion = document.createElement("p");
+const formulario = document.getElementById("formulario");
 
-avisoConexion.className = "aviso";
-avisoConexion.textContent = "Conectando con Firebase...";
+const confirmar = document.getElementById("confirmar");
 
-campoHora.parentElement.after(avisoConexion);
+const aviso = document.getElementById("avisoConexion");
+
+const dialogoReserva = document.getElementById("reserva");
+
+const listaCitas = document.getElementById("listaCitas");
+
+let guardando = false;
+
+let consultaActual = 0;
+
+let horariosValidos = new Set();
 
 async function conectarFirebase() {
+
+    await setPersistence(
+        auth,
+        browserLocalPersistence
+    );
+
     await auth.authStateReady();
 
-    if (!auth.currentUser) {
+    if(!auth.currentUser) {
+
         await signInAnonymously(auth);
     }
 
-    if (!auth.currentUser?.isAnonymous) {
-        throw new Error("La sesión no es de cliente.");
+    if(!auth.currentUser?.isAnonymous) {
+
+        throw new Error(
+            "La sesión no corresponde a una clienta."
+        );
     }
 }
 
 const conexion = conectarFirebase();
 
-conexion.then(() => {
-    avisoConexion.textContent =
-        "Conexión con Firebase establecida.";
-}).catch(error => {
-    avisoConexion.textContent =
-        "Error de conexión con Firebase.";
+conexion.then(()=>{
+
+    aviso.textContent =
+        "Selecciona una fecha para consultar los horarios.";
+
+}).catch(error=>{
+
+    aviso.textContent =
+        "No fue posible conectar. Actualiza la página.";
+
     console.error(error);
 });
 
-let consultaActual = 0;
+function actualizarBoton() {
+
+    confirmar.disabled =
+        guardando
+        || campoHora.disabled
+        || !horariosValidos.has(campoHora.value);
+}
 
 async function consultarHorarios() {
 
-    const numeroConsulta = ++consultaActual;
+    const numero = ++consultaActual;
+
     const fecha = campoFecha.value;
 
+    horariosValidos.clear();
+
     campoHora.disabled = true;
-    campoHora.innerHTML = "";
 
-    if (!fecha) return;
+    campoHora.replaceChildren(
+        new Option("Selecciona un horario","")
+    );
 
-    avisoConexion.textContent =
-        "Consultando horarios en Firebase...";
+    actualizarBoton();
+
+    if(!fecha) {
+
+        aviso.textContent =
+            "Selecciona una fecha.";
+
+        return;
+    }
+
+    if(!fechaValida(fecha)) {
+
+        aviso.textContent =
+            "Fecha no disponible. No atendemos domingos, festivos ni fechas pasadas.";
+
+        return;
+    }
+
+    aviso.textContent =
+        "Consultando horarios disponibles...";
 
     try {
 
         await conexion;
 
         const consulta = query(
-            collection(db, "ocupacion"),
-            where("fecha", "==", fecha)
+            collection(db,"ocupacion"),
+            where("fecha","==",fecha)
         );
 
         const resultado =
             await getDocsFromServer(consulta);
 
-        if (numeroConsulta !== consultaActual) return;
+        if(numero!==consultaActual) return;
 
         const ocupados = new Set();
 
-        resultado.forEach(documento => {
+        resultado.forEach(documento=>{
+
             ocupados.add(documento.data().minuto);
         });
 
-        const duracion = obtenerSeleccion()
-            .reduce((total, s) => total + s[3], 0);
+        const duracion =
+            obtenerSeleccion().reduce((t,s)=>t+s[3],0);
 
-        const opciones = [];
+        const ahora = ahoraBogota();
 
-        for (
-            let inicio = 540;
-            inicio + duracion <= 1140;
-            inicio += 60
+        for(
+            let inicio=540;
+            duracion>0 && inicio+duracion<=1140;
+            inicio+=60
         ) {
+
+            if(fecha<ahora.fecha) continue;
+
+            if(
+                fecha===ahora.fecha
+                && inicio<=ahora.minuto
+            ) continue;
 
             let disponible = true;
 
-            for (
-                let minuto = inicio;
-                minuto < inicio + duracion;
-                minuto += 15
+            for(
+                let minuto=inicio;
+                minuto<inicio+duracion;
+                minuto+=15
             ) {
-                if (ocupados.has(minuto)) {
-                    disponible = false;
+
+                if(ocupados.has(minuto)) {
+
+                    disponible=false;
                     break;
                 }
             }
 
-            if (disponible && duracion > 0) {
+            if(disponible) {
 
-                const hora24 = inicio / 60;
+                const texto=horaTexto(inicio);
 
-                const texto =
-                    (hora24 % 12 || 12) +
-                    ":00 " +
-                    (hora24 < 12 ? "a. m." : "p. m.");
+                horariosValidos.add(texto);
 
-                opciones.push(texto);
+                campoHora.add(
+                    new Option(texto,texto)
+                );
             }
         }
 
-        campoHora.add(new Option(
-            "Horarios de prueba", ""
-        ));
+        campoHora.disabled =
+            horariosValidos.size===0;
 
-        opciones.forEach(hora => {
-            campoHora.add(new Option(hora, hora));
-        });
+        aviso.textContent =
+            horariosValidos.size
+            ? "Selecciona el horario que prefieras."
+            : "No hay horarios disponibles para estos servicios. Elige otra fecha.";
 
-        campoHora.disabled = opciones.length === 0;
+        actualizarBoton();
 
-        avisoConexion.textContent =
-            "Firebase conectado. " +
-            ocupados.size +
-            " bloques ocupados y " +
-            opciones.length +
-            " horarios preliminares disponibles.";
+    } catch(error) {
 
-    } catch (error) {
+        if(numero!==consultaActual) return;
 
-        if (numeroConsulta !== consultaActual) return;
-
-        avisoConexion.textContent =
-            "No se pudieron consultar los horarios: " +
-            error.code;
+        aviso.textContent =
+            "No se pudieron consultar los horarios. Intenta nuevamente.";
 
         console.error(error);
     }
@@ -887,13 +1055,564 @@ campoFecha.addEventListener(
     consultarHorarios
 );
 
-document.getElementById("reserva")
-    .addEventListener("close", () => {
-        consultaActual++;
-        campoFecha.value = "";
-        campoHora.innerHTML = "";
-        campoHora.disabled = true;
+campoHora.addEventListener(
+    "change",
+    actualizarBoton
+);
+
+dialogoReserva.addEventListener("cancel",e=>{
+
+    if(guardando) e.preventDefault();
+});
+
+dialogoReserva.addEventListener("close",()=>{
+
+    consultaActual++;
+
+    horariosValidos.clear();
+
+    campoFecha.value="";
+
+    campoHora.replaceChildren(
+        new Option("Selecciona una fecha","")
+    );
+
+    campoHora.disabled=true;
+
+    actualizarBoton();
+});
+
+function bloquearFormulario(bloquear) {
+
+    guardando=bloquear;
+
+    [
+        "nombre",
+        "telefono",
+        "fecha",
+        "pago",
+        "cerrarReserva"
+    ].forEach(id=>{
+
+        document.getElementById(id).disabled=bloquear;
     });
+
+    campoHora.disabled =
+        bloquear || horariosValidos.size===0;
+
+    confirmar.textContent =
+        bloquear
+        ? "GUARDANDO TU CITA..."
+        : "CONFIRMAR CITA WHATSAPP";
+
+    actualizarBoton();
+}
+
+formulario.addEventListener("submit",async e=>{
+
+    e.preventDefault();
+
+    if(guardando) return;
+
+    const lista = obtenerSeleccion();
+
+    const nombre =
+        document.getElementById("nombre").value.trim();
+
+    const telefono =
+        document.getElementById("telefono").value.trim();
+
+    const fecha = campoFecha.value;
+
+    const hora = campoHora.value;
+
+    const medioPago =
+        document.getElementById("pago").value;
+
+    const duracion =
+        lista.reduce((t,s)=>t+s[3],0);
+
+    const total =
+        lista.reduce((t,s)=>t+s[2],0);
+
+    const inicio = horaAMinutos(hora);
+
+    if(!nombre || !telefono || !lista.length) {
+
+        alert("Completa todos tus datos.");
+        return;
+    }
+
+    if(
+        !fechaValida(fecha)
+        || inicio===null
+        || !horariosValidos.has(hora)
+        || !citaAunNoComenzo(fecha,hora)
+        || duracion<=0
+        || inicio+duracion>1140
+    ) {
+
+        alert("Selecciona una fecha y un horario disponibles.");
+
+        await consultarHorarios();
+
+        return;
+    }
+
+    if(![
+        "Efectivo",
+        "Nequi",
+        "Transferencia bancaria"
+    ].includes(medioPago)) {
+
+        alert("Selecciona un medio de pago.");
+
+        return;
+    }
+
+    bloquearFormulario(true);
+
+    let ventanaWhatsapp = null;
+
+    try {
+
+        ventanaWhatsapp =
+            window.open("about:blank","_blank");
+
+        if(ventanaWhatsapp) {
+
+            ventanaWhatsapp.opener=null;
+
+            ventanaWhatsapp.document.body.textContent =
+                "Registrando tu cita en Belleza y Encanto...";
+        }
+
+    } catch(error) {
+
+        ventanaWhatsapp=null;
+    }
+
+    try {
+
+        await conexion;
+
+        const uid = auth.currentUser.uid;
+
+        const reservaRef =
+            doc(collection(db,"reservas"));
+
+        const bloques=[];
+
+        for(
+            let minuto=inicio;
+            minuto<inicio+duracion;
+            minuto+=15
+        ) {
+
+            bloques.push({
+                minuto,
+                referencia:doc(
+                    db,
+                    "ocupacion",
+                    `${fecha}_${minuto}`
+                )
+            });
+        }
+
+        await runTransaction(db,async transaccion=>{
+
+            if(
+                !fechaValida(fecha)
+                || !citaAunNoComenzo(fecha,hora)
+            ) {
+
+                throw new Error("HORARIO_VENCIDO");
+            }
+
+            for(const bloque of bloques) {
+
+                const documento =
+                    await transaccion.get(
+                        bloque.referencia
+                    );
+
+                if(documento.exists()) {
+
+                    throw new Error("HORARIO_OCUPADO");
+                }
+            }
+
+            transaccion.set(reservaRef,{
+
+                nombre,
+                telefono,
+                fecha,
+                hora,
+
+                servicios:lista.map(s=>s[1]),
+
+                precios:lista.map(s=>s[2]),
+
+                total,
+
+                duracionTotalMinutos:duracion,
+
+                fechaCreacion:serverTimestamp(),
+
+                estado:"Pendiente",
+
+                clienteUid:uid,
+
+                medioPago,
+
+                whatsappEstado:"Pendiente de envío"
+
+            });
+
+            for(const bloque of bloques) {
+
+                transaccion.set(bloque.referencia,{
+
+                    fecha,
+
+                    minuto:bloque.minuto,
+
+                    reservaId:reservaRef.id
+
+                });
+            }
+        });
+
+    } catch(error) {
+
+        if(ventanaWhatsapp && !ventanaWhatsapp.closed) {
+
+            ventanaWhatsapp.close();
+        }
+
+        console.error(error);
+
+        bloquearFormulario(false);
+
+        if(
+            error.message==="HORARIO_OCUPADO"
+            || error.message==="HORARIO_VENCIDO"
+        ) {
+
+            alert(
+                "El horario ya no está disponible. Selecciona otro."
+            );
+
+        } else {
+
+            alert(
+                "No se pudo registrar la cita. "+
+                "Código: "+(error.code||error.message)
+            );
+        }
+
+        await consultarHorarios();
+
+        return;
+    }
+
+    const detalleServicios =
+        lista.map(s=>`• ${s[1]}: ${moneda(s[2])}`)
+             .join("\n");
+
+    const mensaje =
+`¡Hola! Quiero solicitar una cita en Belleza y Encanto.
+
+DATOS DE LA CLIENTA
+Nombre: ${nombre}
+Teléfono: ${telefono}
+
+DATOS DE LA CITA
+Fecha: ${fecha}
+Hora: ${hora}
+
+SERVICIOS
+${detalleServicios}
+
+Duración: ${duracion} minutos
+Total: ${moneda(total)}
+Medio de pago: ${medioPago}
+
+Por favor, revisar la solicitud en la aplicación y confirmar o cancelar la cita.`;
+
+    const url =
+        "https://wa.me/"+WHATSAPP_ADMIN+
+        "?text="+encodeURIComponent(mensaje);
+
+    document.getElementById("enlaceWhatsapp").href=url;
+
+    bloquearFormulario(false);
+
+    dialogoReserva.close();
+
+    formulario.reset();
+
+    seleccionados.clear();
+
+    mostrarServicios();
+
+    actualizarTotal();
+
+    document.getElementById("exito").showModal();
+
+    try {
+
+        if(ventanaWhatsapp && !ventanaWhatsapp.closed) {
+
+            ventanaWhatsapp.location.href=url;
+        }
+
+    } catch(error) {
+
+        console.error(error);
+    }
+});
+
+function agregarTexto(contenedor,texto,clase="") {
+
+    const p = document.createElement("p");
+
+    p.textContent=texto;
+
+    if(clase) p.className=clase;
+
+    contenedor.appendChild(p);
+}
+
+let consultaCitasActual=0;
+
+async function consultarMisCitas() {
+
+    const numero=++consultaCitasActual;
+
+    listaCitas.textContent="Consultando tus citas...";
+
+    try {
+
+        await conexion;
+
+        const uid=auth.currentUser.uid;
+
+        const consulta=query(
+            collection(db,"reservas"),
+            where("clienteUid","==",uid)
+        );
+
+        const resultado=
+            await getDocsFromServer(consulta);
+
+        if(numero!==consultaCitasActual) return;
+
+        const citas=resultado.docs.map(d=>({
+
+            id:d.id,
+
+            ...d.data()
+        }));
+
+        citas.sort((a,b)=>
+
+            String(b.fecha).localeCompare(String(a.fecha))
+            || (horaAMinutos(b.hora)||0)
+               -(horaAMinutos(a.hora)||0)
+        );
+
+        listaCitas.replaceChildren();
+
+        if(!citas.length) {
+
+            agregarTexto(
+                listaCitas,
+                "Todavía no tienes citas registradas.",
+                "aviso"
+            );
+
+            return;
+        }
+
+        for(const cita of citas) {
+
+            const tarjeta=document.createElement("article");
+
+            tarjeta.className="cita";
+
+            const estado=String(cita.estado||"Pendiente");
+
+            const clase =
+                estado==="Confirmada"?"confirmada":
+                estado==="Cancelada"?"cancelada":
+                "pendiente";
+
+            agregarTexto(
+                tarjeta,
+                estado,
+                "estado "+clase
+            );
+
+            agregarTexto(tarjeta,"Nombre: "+cita.nombre);
+
+            agregarTexto(tarjeta,"Fecha: "+cita.fecha);
+
+            agregarTexto(tarjeta,"Hora: "+cita.hora);
+
+            agregarTexto(
+                tarjeta,
+                "Servicios: "+
+                (Array.isArray(cita.servicios)
+                    ? cita.servicios.join(", ")
+                    : "")
+            );
+
+            agregarTexto(
+                tarjeta,
+                "Duración: "+cita.duracionTotalMinutos+
+                " minutos"
+            );
+
+            agregarTexto(
+                tarjeta,
+                "Total: "+moneda(cita.total),
+                "precio"
+            );
+
+            agregarTexto(
+                tarjeta,
+                "Medio de pago: "+(cita.medioPago||"")
+            );
+
+            if(estado==="Pendiente") {
+
+                const boton=document.createElement("button");
+
+                boton.className="dorado";
+
+                boton.textContent="CANCELAR CITA";
+
+                boton.addEventListener("click",()=>{
+
+                    cancelarCita(cita,boton);
+                });
+
+                tarjeta.appendChild(boton);
+            }
+
+            listaCitas.appendChild(tarjeta);
+        }
+
+    } catch(error) {
+
+        if(numero!==consultaCitasActual) return;
+
+        listaCitas.textContent =
+            "No se pudieron consultar tus citas. "+
+            "Intenta nuevamente.";
+
+        console.error(error);
+    }
+}
+
+async function cancelarCita(cita,boton) {
+
+    if(!confirm("¿Deseas cancelar esta cita?")) return;
+
+    boton.disabled=true;
+
+    boton.textContent="CANCELANDO...";
+
+    try {
+
+        await conexion;
+
+        const consulta=query(
+            collection(db,"ocupacion"),
+            where("reservaId","==",cita.id)
+        );
+
+        const bloques=
+            await getDocsFromServer(consulta);
+
+        const reservaRef=
+            doc(db,"reservas",cita.id);
+
+        await runTransaction(db,async transaccion=>{
+
+            const actual =
+                await transaccion.get(reservaRef);
+
+            if(!actual.exists()) {
+
+                throw new Error("CITA_NO_EXISTE");
+            }
+
+            const datos=actual.data();
+
+            if(
+                datos.clienteUid!==auth.currentUser.uid
+                || datos.estado!=="Pendiente"
+            ) {
+
+                throw new Error("CITA_NO_CANCELABLE");
+            }
+
+            const eliminar=[];
+
+            if(citaAunNoComenzo(datos.fecha,datos.hora)) {
+
+                for(const bloque of bloques.docs) {
+
+                    const vigente=
+                        await transaccion.get(bloque.ref);
+
+                    if(
+                        vigente.exists()
+                        && vigente.data().reservaId===cita.id
+                    ) {
+
+                        eliminar.push(bloque.ref);
+                    }
+                }
+            }
+
+            transaccion.update(reservaRef,{
+
+                estado:"Cancelada",
+
+                fechaCancelacion:serverTimestamp()
+
+            });
+
+            eliminar.forEach(referencia=>{
+
+                transaccion.delete(referencia);
+            });
+        });
+
+        alert("Tu cita ha sido cancelada.");
+
+        await consultarMisCitas();
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert(
+            "No se pudo cancelar la cita. "+
+            "Si ya fue confirmada, comunícate con la administradora."
+        );
+
+        await consultarMisCitas();
+    }
+}
+
+document.addEventListener(
+    "consultarMisCitas",
+    consultarMisCitas
+);
 
 </script>
 
